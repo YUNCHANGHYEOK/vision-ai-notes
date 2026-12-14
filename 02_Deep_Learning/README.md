@@ -191,9 +191,11 @@ P=150{,}528\times1{,}000+1{,}000=150{,}529{,}000
 
 출력 1,000개짜리 한 층만으로 약 1억 5천만 개가 필요해. 각 파라미터를 4바이트 실수로 저장하면 약 602 MB야. 기울기나 옵티마이저가 저장하는 값은 제외한 수치야.
 
+**Flatten**은 행렬의 첫 줄부터 순서대로 읽어 한 줄로 펼치는 연산이야.
+
 ```math
 \begin{bmatrix}1&2&3\\4&5&6\\7&8&9\end{bmatrix}
-\xrightarrow{\text{Flatten}}
+\quad\longrightarrow\quad
 \begin{bmatrix}1&2&3&4&5&6&7&8&9\end{bmatrix}
 ```
 
@@ -238,9 +240,11 @@ y_1&=2x+3\\ y_2&=5y_1+4=10x+19\\ y_3&=3y_2+2=30x+59
 
 ![직선과 ReLU의 꺾임](fig/concept-2.svg)
 
+왼쪽 행렬에 ReLU를 적용하면 음수만 0으로 바뀌어. 오른쪽 행렬의 같은 자리와 비교해 봐.
+
 ```math
 \begin{bmatrix}-2&3&-1\\4&-5&6\\-7&8&9\end{bmatrix}
-\xrightarrow{\text{ReLU}}
+\quad\longrightarrow\quad
 \begin{bmatrix}0&3&0\\4&0&6\\0&8&9\end{bmatrix}
 ```
 
@@ -285,10 +289,14 @@ $\Phi(x)$는 표준정규분포에서 값이 x 이하일 누적확률이야. 입
 여러 선형층과 활성화 함수를 조합한 구조가 다층 퍼셉트론(MLP)이야. ViT-B의 대표적인 MLP를 토큰 한 개 기준으로 보면 다음과 같아.
 
 ```math
-\mathbb R^{768}\xrightarrow{\text{Linear}}\mathbb R^{3072}
-\xrightarrow{\text{GELU}}\mathbb R^{3072}
-\xrightarrow{\text{Linear}}\mathbb R^{768}
+768\quad\longrightarrow\quad 3072\quad\longrightarrow\quad 3072\quad\longrightarrow\quad 768
 ```
+
+| 단계 | 입력 길이 | 출력 길이 |
+|---|---:|---:|
+| 첫 번째 선형층 | 768 | 3,072 |
+| GELU | 3,072 | 3,072 |
+| 두 번째 선형층 | 3,072 | 768 |
 
 첫 층은 768개 성분으로 서로 다른 조합 3,072개를 만들어. GELU가 각 조합을 비선형적으로 변환하면 마지막 층이 그 반응을 다시 768개로 섞어. 중간에 더 많은 조합을 표현할 수 있고 마지막 길이가 입력과 같아 원본을 더하는 잔차 연결도 가능해. 네 배 확장은 대표적인 설계 선택이야. 토큰 수는 이 과정에서 변하지 않아.
 
