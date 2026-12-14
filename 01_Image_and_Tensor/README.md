@@ -203,3 +203,5 @@ F\in\mathbb{R}^{64\times56\times56},
 [Stanford CS231n 강의 영상](https://www.youtube.com/watch?v=OoUX-nOEjG0) · [공식 강의 노트](https://cs231n.github.io/classification/)
 
 [추가 읽기 · 텐서와 전처리](more.md) · [2주차 · 신경망의 원리 →](../02_Deep_Learning/README.md)
+
+[다음 주차 →](../02_Deep_Learning/README.md) · [읽기 진도](../Progress.md)

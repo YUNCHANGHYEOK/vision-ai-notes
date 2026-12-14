@@ -333,3 +333,5 @@ $\Phi(x)$는 표준정규분포에서 값이 x 이하일 누적확률이야. 입
 [3Blue1Brown · 신경망](https://www.youtube.com/watch?v=aircAruvnKk) · [경사하강법](https://www.youtube.com/watch?v=IHZwWFHWa-w) · [Stanford 선형 분류](https://cs231n.github.io/linear-classify/) · [Stanford 신경망](https://cs231n.github.io/neural-networks-1/) · [GELU 논문](https://arxiv.org/abs/1606.08415) · [ViT 논문](https://arxiv.org/abs/2010.11929)
 
 [추가 읽기 · 순전파부터 학습과 일반화까지](more.md) · [전체 목차](../README.md)
+
+[다음 주차 →](../03_Convolution/README.md) · [읽기 진도](../Progress.md)
