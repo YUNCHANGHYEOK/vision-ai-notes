@@ -19,12 +19,11 @@ flowchart LR
 
 인공 뉴런은 생물학적 신경세포가 여러 신호를 받아 반응하는 모습에서 영감을 얻은 수학적 모델이야. 여러 수를 받아 각각에 가중치를 곱하고, 합계에 편향을 더한 뒤 활성화 함수를 적용해.
 
-$$
+```math
 \begin{aligned}
-z&=w_1x_1+w_2x_2+w_3x_3+b\\
-y&=f(z)
+z&=w_1x_1+w_2x_2+w_3x_3+b\\ y&=f(z)
 \end{aligned}
-$$
+```
 
 | 기호 | 뜻 |
 |---|---|
@@ -37,9 +36,9 @@ $$
 
 입력 개수가 늘어나면 같은 항을 반복해서 적는 대신 합 기호를 사용해. 아래의 $\sum$은 첫째부터 마지막까지 곱한 값을 모두 더하라는 뜻이야.
 
-$$
+```math
 \boxed{y=f\left(\sum_{i=1}^{n}w_ix_i+b\right)}
-$$
+```
 
 ### 빨간 픽셀과 파란 픽셀을 같은 뉴런에 넣기
 
@@ -47,12 +46,11 @@ $$
 
 ![빨강과 파랑의 차이를 읽는 뉴런](fig/concept-1.svg)
 
-$$
+```math
 \begin{aligned}
-z_{\text{red}}&=0.9(1)+0.2(0)+0.1(-1)-0.3=0.5\\
-z_{\text{blue}}&=0.1(1)+0.2(0)+0.9(-1)-0.3=-1.1
+z_{\text{red}}&=0.9(1)+0.2(0)+0.1(-1)-0.3=0.5\\ z_{\text{blue}}&=0.1(1)+0.2(0)+0.9(-1)-0.3=-1.1
 \end{aligned}
-$$
+```
 
 두 번째 줄에서는 빨강과 파랑의 세기만 바꿨어. 이 뉴런은 빨강이 파랑보다 0.3을 넘게 앞설 때 양수로 반응해. 양수만 통과시키는 ReLU를 뒤에 붙이면 두 출력은 0.5와 0이야.
 
@@ -62,9 +60,9 @@ $$
 
 입력을 10과 5로 고정하고 두 가중치만 바꿔 보자. 편향은 0으로 두었어.
 
-$$
+```math
 z=w_1x_1+w_2x_2=10w_1+5w_2
-$$
+```
 
 | 첫 가중치 | 둘째 가중치 | 계산 | 결과 |
 |---:|---:|---|---:|
@@ -78,12 +76,12 @@ $$
 
 RGB 픽셀 하나에 세 뉴런을 연결하면 같은 입력에서 서로 다른 정보를 뽑아낼 수 있어.
 
-$$
+```math
 \begin{bmatrix}y_A\\y_B\\y_C\end{bmatrix} =
 \begin{bmatrix}1&0&0\\0&1&0\\1&0&-1\end{bmatrix}
 \begin{bmatrix}R\\G\\B\end{bmatrix}
 =\begin{bmatrix}R\\G\\R-B\end{bmatrix}
-$$
+```
 
 첫 행은 R만, 둘째 행은 G만 읽어. 셋째 행은 빨강과 파랑의 차이를 읽지. 이처럼 가중치 표의 **각 행이 하나의 반응을 만든다**고 생각하면 행렬곱이 쉬워져.
 
@@ -91,9 +89,9 @@ $$
 
 일차함수에서 가중치는 기울기, 편향은 세로축과 만나는 점을 정해.
 
-$$
+```math
 z=wx+b
-$$
+```
 
 | 입력 | 편향 0 | 편향 +2 | 편향 −2 |
 |---:|---:|---:|---:|
@@ -103,9 +101,9 @@ $$
 
 세 열 모두 기울기는 1이야. 이제 8비트 밝기가 150을 넘을 때만 반응하게 만들려면 편향을 −150으로 정하고 음수를 0으로 바꾸면 돼.
 
-$$
+```math
 z=x-150,\qquad y=\max(0,x-150)
-$$
+```
 
 | 밝기 | 활성화 전 | 활성화 후 |
 |---:|---:|---:|
@@ -120,31 +118,28 @@ $$
 
 입력 세 개와 출력 두 개를 연결하면 각 뉴런이 다음을 계산해.
 
-$$
+```math
 \begin{aligned}
-y_1&=w_{11}x_1+w_{12}x_2+w_{13}x_3+b_1\\
-y_2&=w_{21}x_1+w_{22}x_2+w_{23}x_3+b_2
+y_1&=w_{11}x_1+w_{12}x_2+w_{13}x_3+b_1\\ y_2&=w_{21}x_1+w_{22}x_2+w_{23}x_3+b_2
 \end{aligned}
-$$
+```
 
 두 식의 계수를 행별로 쌓으면 익숙한 선형층 수식이 나와. 편향이 있는 경우 수학적으로는 아핀 변환이라고 해.
 
-$$
+```math
 \boxed{\mathbf y=W\mathbf x+\mathbf b}
-$$
+```
 
 ### 행렬곱을 한 행씩 읽어 보기
 
-$$
+```math
 \begin{aligned}
 \mathbf y
 &=\begin{bmatrix}1&2&3\\4&5&6\end{bmatrix}
 \begin{bmatrix}1\\2\\3\end{bmatrix}
-+\begin{bmatrix}1\\2\end{bmatrix}\\[4pt]
-&=\begin{bmatrix}1\times1+2\times2+3\times3+1\\4\times1+5\times2+6\times3+2\end{bmatrix}\\[4pt]
-&=\begin{bmatrix}15\\34\end{bmatrix}
++\begin{bmatrix}1\\2\end{bmatrix}\\ &=\begin{bmatrix}1\times1+2\times2+3\times3+1\\4\times1+5\times2+6\times3+2\end{bmatrix}\\ &=\begin{bmatrix}15\\34\end{bmatrix}
 \end{aligned}
-$$
+```
 
 입력 길이는 3이었는데 결과는 2야. 가중치 표의 열 수는 입력 길이에 맞추고 행 수는 만들고 싶은 출력 길이에 맞춘 거야.
 
@@ -154,15 +149,15 @@ $$
 
 강의용 예문이야. 길이 2,048인 특징 벡터에서 새로운 조합 256개를 만든다는 뜻이야. 입력을 열벡터로 쓰면 크기는 다음과 같아.
 
-$$
+```math
 \mathbf x\in\mathbb R^{2048},\quad
 W\in\mathbb R^{256\times2048},\quad
 \mathbf b\in\mathbb R^{256}
-$$
+```
 
-$$
+```math
 \mathbf y=W\mathbf x+\mathbf b\in\mathbb R^{256}
-$$
+```
 
 이렇게 하면 뒤쪽 계산을 줄이거나 다른 모델의 특징과 길이를 맞출 수 있어. 차원을 줄이면 서로 다른 입력이 같은 결과로 바뀔 수 있으므로 무엇을 보존할지 학습 목표가 중요해. 차원을 유지하거나 키우는 사영도 가능해.
 
@@ -170,9 +165,9 @@ $$
 
 학습으로 조정할 수 있는 가중치와 편향은 대표적인 파라미터야. 입력 길이 3, 출력 길이 2인 예에서는 가중치 여섯 개와 편향 두 개를 사용했어.
 
-$$
+```math
 \boxed{P=D_{\mathrm{in}}D_{\mathrm{out}}+D_{\mathrm{out}}}
-$$
+```
 
 | 입력 → 출력 | 가중치 | 편향 | 합계 |
 |---|---:|---:|---:|
@@ -186,21 +181,21 @@ $$
 
 ### 이미지 전체를 펼쳐서 연결하면 왜 비쌀까?
 
-$$
+```math
 224\times224\times3=150{,}528
-$$
+```
 
-$$
+```math
 P=150{,}528\times1{,}000+1{,}000=150{,}529{,}000
-$$
+```
 
 출력 1,000개짜리 한 층만으로 약 1억 5천만 개가 필요해. 각 파라미터를 4바이트 실수로 저장하면 약 602 MB야. 기울기나 옵티마이저가 저장하는 값은 제외한 수치야.
 
-$$
+```math
 \begin{bmatrix}1&2&3\\4&5&6\\7&8&9\end{bmatrix}
 \xrightarrow{\text{Flatten}}
 \begin{bmatrix}1&2&3&4&5&6&7&8&9\end{bmatrix}
-$$
+```
 
 펼치기 전 1과 4는 위아래 이웃이지만 펼친 뒤에는 세 자리 떨어져 있어. 3과 4는 그 반대야. 펼치는 순서를 알면 모양을 되돌릴 수 있어. 문제는 일반 완전연결층이 공간적으로 가까운 위치를 특별히 취급하거나 같은 무늬에 자동으로 같은 가중치를 쓰도록 설계돼 있지 않다는 거야. CNN은 이웃을 묶어 보고 위치마다 필터를 공유해.
 
@@ -208,23 +203,19 @@ $$
 
 층이 세 개라도 선형 계산만 하면 다음처럼 하나의 식으로 합쳐져.
 
-$$
+```math
 \begin{aligned}
-y_1&=2x+3\\
-y_2&=5y_1+4=10x+19\\
-y_3&=3y_2+2=30x+59
+y_1&=2x+3\\ y_2&=5y_1+4=10x+19\\ y_3&=3y_2+2=30x+59
 \end{aligned}
-$$
+```
 
 행렬도 같은 원리야.
 
-$$
+```math
 \begin{aligned}
-\mathbf y&=W_2(W_1\mathbf x+\mathbf b_1)+\mathbf b_2\\
-&=(W_2W_1)\mathbf x+(W_2\mathbf b_1+\mathbf b_2)\\
-&=W'\mathbf x+\mathbf b'
+\mathbf y&=W_2(W_1\mathbf x+\mathbf b_1)+\mathbf b_2\\ &=(W_2W_1)\mathbf x+(W_2\mathbf b_1+\mathbf b_2)\\ &=W'\mathbf x+\mathbf b'
 \end{aligned}
-$$
+```
 
 왼쪽 그림은 두 집단을 직선 하나로 가를 수 있어. 오른쪽에서는 파란 점이 빨간 점을 둘러싸고 있어 직선 하나로 완전히 가르기 어려워.
 
@@ -241,41 +232,41 @@ $$
 
 ### ReLU
 
-$$
-\operatorname{ReLU}(x)=\max(0,x)
-$$
+```math
+\mathrm{ReLU}(x)=\max(0,x)
+```
 
 ![직선과 ReLU의 꺾임](fig/concept-2.svg)
 
-$$
+```math
 \begin{bmatrix}-2&3&-1\\4&-5&6\\-7&8&9\end{bmatrix}
 \xrightarrow{\text{ReLU}}
 \begin{bmatrix}0&3&0\\4&0&6\\0&8&9\end{bmatrix}
-$$
+```
 
 칸마다 독립적으로 적용하므로 입력과 출력의 모양이 같아. 추가 파라미터가 없고 양수 구간에서는 기울기가 1이야. 반면 어떤 뉴런이 모든 훈련 사례에서 계속 음수 구간에 머물면 이 경로의 기울기가 0이 돼 학습이 어려워질 수 있어. 이를 Dying ReLU라고 불러.
 
 ### Leaky ReLU
 
-$$
+```math
 f(x)=\begin{cases}x&x\ge 0\\\alpha x&x<0\end{cases}
-$$
+```
 
 음수에서도 작은 기울기를 남겨. 예를 들어 $\alpha=0.01$이면 입력 −10은 −0.1이 돼.
 
 ### Sigmoid
 
-$$
+```math
 \sigma(x)=\frac{1}{1+e^{-x}}
-$$
+```
 
 입력 0은 0.5, 입력 2는 약 0.8808로 바뀌어. 이진 분류에서 고양이가 존재할 확률을 표현할 때 쓸 수 있어. 입력의 절댓값이 큰 구간에서는 곡선이 평평해져. 작은 기울기가 여러 층에서 반복해서 곱해지면 앞쪽 층까지 전달되는 값이 매우 작아지는 **기울기 소실**이 생길 수 있어.
 
 ### GELU
 
-$$
-\operatorname{GELU}(x)=x\Phi(x)
-$$
+```math
+\mathrm{GELU}(x)=x\Phi(x)
+```
 
 $\Phi(x)$는 표준정규분포에서 값이 x 이하일 누적확률이야. 입력 1에는 약 0.8413을 곱하고 2에는 약 0.9772를 곱해. 입력에 따라 부드럽게 통과 비율이 달라져.
 
@@ -293,11 +284,11 @@ $\Phi(x)$는 표준정규분포에서 값이 x 이하일 누적확률이야. 입
 
 여러 선형층과 활성화 함수를 조합한 구조가 다층 퍼셉트론(MLP)이야. ViT-B의 대표적인 MLP를 토큰 한 개 기준으로 보면 다음과 같아.
 
-$$
+```math
 \mathbb R^{768}\xrightarrow{\text{Linear}}\mathbb R^{3072}
 \xrightarrow{\text{GELU}}\mathbb R^{3072}
 \xrightarrow{\text{Linear}}\mathbb R^{768}
-$$
+```
 
 첫 층은 768개 성분으로 서로 다른 조합 3,072개를 만들어. GELU가 각 조합을 비선형적으로 변환하면 마지막 층이 그 반응을 다시 768개로 섞어. 중간에 더 많은 조합을 표현할 수 있고 마지막 길이가 입력과 같아 원본을 더하는 잔차 연결도 가능해. 네 배 확장은 대표적인 설계 선택이야. 토큰 수는 이 과정에서 변하지 않아.
 
@@ -305,19 +296,17 @@ $$
 
 드롭아웃을 생략하고 입력을 열벡터로 쓰면 다음과 같아.
 
-$$
-\boxed{\operatorname{MLP}(\mathbf x)=W_2\operatorname{GELU}(W_1\mathbf x+\mathbf b_1)+\mathbf b_2}
-$$
+```math
+\boxed{\mathrm{MLP}(\mathbf x)=W_2\mathrm{GELU}(W_1\mathbf x+\mathbf b_1)+\mathbf b_2}
+```
 
 가장 안쪽 괄호부터 읽으면 앞에서 본 세 단계가 드러나.
 
-$$
+```math
 \begin{aligned}
-\mathbf z_1&=W_1\mathbf x+\mathbf b_1 &&\in\mathbb R^{3072}\\
-\mathbf a_1&=\operatorname{GELU}(\mathbf z_1) &&\in\mathbb R^{3072}\\
-\mathbf y&=W_2\mathbf a_1+\mathbf b_2 &&\in\mathbb R^{768}
+\mathbf z_1&=W_1\mathbf x+\mathbf b_1 &&\in\mathbb R^{3072}\\ \mathbf a_1&=\mathrm{GELU}(\mathbf z_1) &&\in\mathbb R^{3072}\\ \mathbf y&=W_2\mathbf a_1+\mathbf b_2 &&\in\mathbb R^{768}
 \end{aligned}
-$$
+```
 
 첫 픽셀의 색 세 개를 섞었던 뉴런이 여기서는 768개 성분을 섞어. 가중치 행렬의 행과 열이 커졌지만 각 행이 입력과 곱해져 반응 하나를 만든다는 원리는 같아.
 
